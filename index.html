@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login System</title>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js"></script>
+</head>
+
+<body style="font-family: Arial; text-align:center">
+
+<h2>Signup</h2>
+<input id="email" placeholder="Email"><br>
+<input id="password" type="password" placeholder="Password"><br><br>
+<button onclick="signup()">Create Account</button>
+
+<h2>Login</h2>
+<button onclick="login()">Login</button>
+
+<p id="msg"></p>
+
+<script>
+const firebaseConfig = {
+  apiKey: "PASTE_HERE",
+  authDomain: "PASTE_HERE",
+  projectId: "PASTE_HERE",
+  appId: "PASTE_HERE"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+function signup(){
+  auth.createUserWithEmailAndPassword(
+    email.value, password.value
+  ).then(()=>{
+    msg.innerHTML = "Account created 🎉";
+  }).catch(e=>{
+    msg.innerHTML = e.message;
+  });
+}
+
+function login(){
+  auth.signInWithEmailAndPassword(
+    email.value, password.value
+  ).then(()=>{
+    msg.innerHTML = "Logged in successfully 🚀";
+  }).catch(e=>{
+    msg.innerHTML = e.message;
+  });
+}
+</script>
+
+</body>
+</html>
